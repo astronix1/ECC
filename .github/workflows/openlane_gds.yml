@@ -36,9 +36,10 @@ jobs:
           docker run --rm \
             -e PDK=sky130A \
             -e PDK_ROOT=/pdk \
+            -e PWD=/work/openlane \
             -v "${{ github.workspace }}:/work" \
             -v "$HOME/.volare:/pdk" \
-            -w /work \
+            -w /work/openlane \
             efabless/openlane:2023.07.19 \
             flow.tcl -design /work/openlane -tag ecc_run -overwrite
 
