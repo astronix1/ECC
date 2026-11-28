@@ -29,7 +29,7 @@ jobs:
       - name: Install SkyWater sky130A PDK via Volare
         run: |
           python3 -m pip install --upgrade pip volare
-          volare enable --pdk sky130 bdc9412b3e468c102d01b7cf6337be06ec6e9c9a
+          volare enable --pdk sky130 78b7bc32ddb4b6f14f76883c2e2dc5b5de9d1cbc
 
       - name: Run OpenLane RTL-to-GDSII Flow (SkyWater sky130A)
         run: |

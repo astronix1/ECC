@@ -16,7 +16,7 @@ if ! command -v volare >/dev/null 2>&1; then
     echo "Installing volare to fetch sky130A PDK..."
     python3 -m pip install --user volare
 fi
-volare enable --pdk sky130 bdc9412b3e468c102d01b7cf6337be06ec6e9c9a
+volare enable --pdk sky130 78b7bc32ddb4b6f14f76883c2e2dc5b5de9d1cbc
 
 echo "Running OpenLane RTL-to-GDSII flow for ecc_top..."
 docker run --rm \
