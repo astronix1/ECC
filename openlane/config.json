@@ -11,10 +11,12 @@
     ],
     "CLOCK_PORT": "clk",
     "CLOCK_PERIOD": 50.0,
-    "FP_CORE_UTIL": 25,
-    "PL_TARGET_DENSITY": 0.30,
+    "FP_CORE_UTIL": 12,
+    "PL_TARGET_DENSITY": 0.18,
     "FP_PIN_ORDER_CFG": "dir::pin_order.cfg",
     "SYNTH_STRATEGY": "DELAY 4",
+    "GRT_ADJUSTMENT": 0.1,
+    "GRT_ALLOW_CONGESTION": true,
     "ROUTING_CORES": 4,
     "RUN_KLAYOUT_XOR": false
 }
