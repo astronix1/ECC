@@ -1,5 +1,6 @@
 {
     "DESIGN_NAME": "ecc_top",
+    "PDK": "sky130A",
     "VERILOG_FILES": [
         "dir::../rtl/ecc_malu.v",
         "dir::../rtl/ecc_mod_mult.v",

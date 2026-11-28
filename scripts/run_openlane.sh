@@ -14,9 +14,11 @@ fi
 
 echo "Running OpenLane RTL-to-GDSII flow for ecc_top..."
 docker run --rm \
+    -e PDK=sky130A \
+    -e PDK_ROOT=/build/pdk \
     -v "${PROJECT_DIR}:/work" \
     -w /work \
     "${OPENLANE_IMAGE}" \
-    flow.tcl -design /work/openlane -tag ecc_run -overwrite
+    bash -c "volare enable --pdk sky130 bdc9412b3e468c102d01b7cf6337be06ec6e9c9a && flow.tcl -design /work/openlane -tag ecc_run -overwrite"
 
 echo "GDSII generated under openlane/runs/ecc_run/results/final/gds/ecc_top.gds"
