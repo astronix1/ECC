@@ -1,0 +1,45 @@
+name: ECC RTL-to-GDSII (OpenLane)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  verify-and-gds:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog for RTL verification
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Run Python Reference & Verilog Unit Tests
+        run: |
+          python3 python/ecc_ref.py
+          python3 python/gen_vectors.py
+          iverilog -o sim/tb_malu.vvp rtl/ecc_malu.v tb/tb_malu.v && vvp sim/tb_malu.vvp
+          iverilog -o sim/tb_mod_mult.vvp rtl/ecc_mod_mult.v tb/tb_mod_mult.v && vvp sim/tb_mod_mult.vvp
+          iverilog -o sim/tb_mod_inv.vvp rtl/ecc_mod_inv.v tb/tb_mod_inv.v && vvp sim/tb_mod_inv.vvp
+
+      - name: Run OpenLane RTL-to-GDSII Flow (SkyWater sky130A)
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/work" \
+            -w /work \
+            efabless/openlane:2023.07.19 \
+            flow.tcl -design /work/openlane -tag ecc_run -overwrite
+
+      - name: Upload GDSII and Reports Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc_top-gdsii-and-reports
+          path: |
+            openlane/runs/ecc_run/results/final/gds/ecc_top.gds
+            openlane/runs/ecc_run/results/final/lef/
+            openlane/runs/ecc_run/results/final/def/
+            openlane/runs/ecc_run/reports/

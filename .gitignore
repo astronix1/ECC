@@ -1,0 +1,7 @@
+sim/*.vvp
+sim/*.vcd
+build/
+__pycache__/
+*.pyc
+.DS_Store
+openlane/runs/
