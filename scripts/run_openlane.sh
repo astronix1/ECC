@@ -12,13 +12,20 @@ if ! command -v docker >/dev/null 2>&1; then
     exit 1
 fi
 
+if ! command -v volare >/dev/null 2>&1; then
+    echo "Installing volare to fetch sky130A PDK..."
+    python3 -m pip install --user volare
+fi
+volare enable --pdk sky130 bdc9412b3e468c102d01b7cf6337be06ec6e9c9a
+
 echo "Running OpenLane RTL-to-GDSII flow for ecc_top..."
 docker run --rm \
     -e PDK=sky130A \
-    -e PDK_ROOT=/build/pdk \
+    -e PDK_ROOT=/pdk \
     -v "${PROJECT_DIR}:/work" \
+    -v "${HOME}/.volare:/pdk" \
     -w /work \
     "${OPENLANE_IMAGE}" \
-    bash -c "volare enable --pdk sky130 bdc9412b3e468c102d01b7cf6337be06ec6e9c9a && flow.tcl -design /work/openlane -tag ecc_run -overwrite"
+    flow.tcl -design /work/openlane -tag ecc_run -overwrite
 
 echo "GDSII generated under openlane/runs/ecc_run/results/final/gds/ecc_top.gds"

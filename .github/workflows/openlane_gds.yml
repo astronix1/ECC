@@ -26,15 +26,21 @@ jobs:
           iverilog -o sim/tb_mod_mult.vvp rtl/ecc_mod_mult.v tb/tb_mod_mult.v && vvp sim/tb_mod_mult.vvp
           iverilog -o sim/tb_mod_inv.vvp rtl/ecc_mod_inv.v tb/tb_mod_inv.v && vvp sim/tb_mod_inv.vvp
 
+      - name: Install SkyWater sky130A PDK via Volare
+        run: |
+          python3 -m pip install --upgrade pip volare
+          volare enable --pdk sky130 bdc9412b3e468c102d01b7cf6337be06ec6e9c9a
+
       - name: Run OpenLane RTL-to-GDSII Flow (SkyWater sky130A)
         run: |
           docker run --rm \
             -e PDK=sky130A \
-            -e PDK_ROOT=/build/pdk \
+            -e PDK_ROOT=/pdk \
             -v "${{ github.workspace }}:/work" \
+            -v "$HOME/.volare:/pdk" \
             -w /work \
             efabless/openlane:2023.07.19 \
-            bash -c "volare enable --pdk sky130 bdc9412b3e468c102d01b7cf6337be06ec6e9c9a && flow.tcl -design /work/openlane -tag ecc_run -overwrite"
+            flow.tcl -design /work/openlane -tag ecc_run -overwrite
 
       - name: Upload GDSII and Reports Artifact
         uses: actions/upload-artifact@v4
